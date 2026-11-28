@@ -8,6 +8,7 @@
  *
  * 対象は「いま公開されていない」記事（予約中・保留・未計画・ヒーロー無し・下書き）。
  * 公開済みの記事は、公開ページで見る。Rail など無効カテゴリは対象外。
+ * 英語の原稿だけを出す。URL に言語が入らないので、翻訳版を混ぜると同じパスが衝突する。
  * 本文中の、まだ公開されていない記事へのリンクは、ビルド後に外れる（tools/unlink-missing.mjs）。
  */
 import { getCollection, render } from 'astro:content';
@@ -24,7 +25,7 @@ export async function getStaticPaths() {
   const enabled = new Set(NAV.filter((n) => n.enabled).map((n) => n.key as string));
   const all = await getCollection('articles');
   return all
-    .filter((a) => parseId(a.id).locale !== null && !isPublished(a) && enabled.has(a.data.category))
+    .filter((a) => parseId(a.id).locale === 'en' && !isPublished(a) && enabled.has(a.data.category))
     .map((entry) => {
       const { locale, category, slug } = parseId(entry.id);
       const d = entry.data;
