@@ -6,6 +6,53 @@
 
 ---
 
+## ★ 現在地（2026-11-29、執筆専任チャットを閉じるときの棚卸し）
+
+**次の執筆チャットはまずここを読む。** 下の第1〜16弾は経緯の記録。
+
+### 状態
+- 執筆側の未 push は無し（origin/main と一致。`npm run check` はエラー0・警告2＝米のコラムの出典不足のみ）
+- **未執筆の調査メモは無い**（2026-10-24 以降、新しい調査メモは増えていない。`docs/research/search-console-2026-11-29.md` と `keyword-demand-autocomplete-2026-10-22.md` は執筆用ではなく分析メモ）
+- 作業ツリーに**他のチャットの未コミット変更**がある（フォルダ移動に伴うパス表記の書き換え：`docs/HANDOFF-CHAT.md` `docs/SPEC.md` `translations-draft/` の5本）。執筆側では触っていない
+
+### 1. 画像待ちで公開されない記事（35本）
+公開条件は `heroImage` 必須（`src/lib/content.ts` の isPublished、2026-10-21〜）。次の記事は書き終えているが画像が無い。`docs/IMAGE-PROMPTS.md` へのプロンプト追記と、`docs/publish-plan.json` への登録（公開日の割り振りは村瀬さん）が要る。
+- column：how-to-eat-sushi-in-japan、crowds-and-local-rules-in-japan、new-travel-rules-and-charges-in-japan、japan-laws-and-manners-for-visitors（訪日コラム3本は調査側の引き継ぎに「公開済み」とあるが heroImage が無い。column は画像必須か要確認）、how-japanese-rice-is-actually-cooked（もともと draft・出典0）
+- eat（28本）：bkyu-senbei-jiru・bkyu-torimotsu・chicken-toriten・donburi-butadon・drinks-whisky・kaiseki-bento・kaiseki-honzen・meat-gibier・nabe-botan・nabe-chanko・nabe-ishikari・rice-sides-shiru・sashimi-tataki・seafood-kombu・seafood-nerimono・seafood-seaweed・seasonal-christmas・seasonal-omisoka・seasonal-tanabata-obon・seasonal-tango・seasonal-toji・seasonal-tsukimi・seasoning-mirin・seasoning-vinegar・soba-echizen-oroshi・soba-hegi・udon-miso-nikomi・yakisoba-ota
+- soak：onsen-etiquette、onsen-tattoos（検索語メモで抜けとされた横断ページ）
+- **季節ものは時期に注意**：seasonal-christmas・seasonal-omisoka・seasonal-toji は12月が旬。予約公開は 2026-11-30 以降が一時停止中（コミット 637f2bc）
+
+### 2. 調査が要る（執筆チャットでは書けない）
+- 系譜表の planned のうち素材が無い・薄いもの：ramen（白河・米沢・函館・旭川・和歌山・富山ブラック・二郎系）、gyoza（神戸味噌だれ・博多一口）、izakaya（横丁・屋台）、unagi（柳川）、somen（小豆島）、food-shopping（スーパー）、yatai（キッチンカー）、udon（吉田・伊勢・水沢）、donburi（新潟タレかつ）、yakisoba（焼きそばパン・東京ソース）、bkyu（トルコライス）、rice（めはりずし）、chicken（せんざんき）、champon（小浜）。soba の toshikoshi は seasonal-omisoka で扱い済み（planned のままでよい）
+- 検索語メモ（keyword-demand-autocomplete）で欠けているとされた分野：チップ、温泉と銭湯の違い、都市別の「何を食べるか」、旅費、鉄道パス比較、旅程。いずれも新しい調査か、サイト構成の判断（村瀬さん）が要る
+
+### 3. 村瀬さんの判断待ち
+- **rail/setouchi-area-pass の Verdict「¥53,500 including food and baths」**：2026-09-26 のデモ内容投入（15d936a）で入った数字で、内訳・出典なし。実際の出費なら内訳つきで FromExperience に、デモなら削除
+- column/tourist-prices-at-famous-markets：`draft: true`（2026-10-13）。書き直しには村瀬さんの実見（日付つき）が要る
+
+### 4. 原文照合・食い違い（直せていない）
+- 吉野鮨の価格が税込表示か税抜表示か（sushi-edomae は「税抜表示に税込併記」、寿司コラムでは金額を出さず edomae へリンク）
+- ぽんしゅ館の唎酒1,000円：sake・sake-niigata は「税込」、onsen-town-tohoku-chubu2 メモは「税込の明記なし」
+- sake.mdx「EU・英国・米国で保護」：sake-regions メモで確認できたのはインドのみ
+- sushi-edomae・sushi-kaiten の出典の見えない記述（ガリ、並びで長居しない、アプリ予約6割、粉茶とお湯、回転寿司65%）。別メモが出典の可能性あり
+- 赤酢＝粕酢の同一視（sushi-edomae）
+- 表記揺れ：Hatcho／Hatchō、Kochi／Kōchi
+- visitkaga.jp の運営主体（yamashiro は「明記なし」、yamanaka・新メモは加賀市観光協会）
+- JNTO の温泉ガイドの URL が2通り（bathing-manners-and-tips-onsen-bathing-guide／how-to-best-enjoy-onsen）
+- 各回の「原文照合が必要」は第9〜16弾の各節
+
+### 5. 監査（docs/audit/）の残り
+- 対応済み：SUMMARY §1-1〜1-4、§2、§3 の確実な誤り・記事間の食い違い19項目、§1-5 の第1段（not on this page yet 62本）と第2段（1節に3回以上重なる51本を中立の1文に）
+- **残り**：単発の一人称「I could not / I found no」が約170本に残る（方針 (a) では対象外）。§1-6 消費税1%案の共通注記（reading-menu-prices のみ 10/9 衆院受理まで更新済み。成立したら conbini・値段の読み方ほか関係記事を更新）。各バッチの mid／low。機械チェック（`node tools/audit-articles.mjs`）の「税込不明の金額」mid 約40本は誤検出が多く未精査
+- 既存のハブ・系譜で一人称が残る主なもの：seasonal・seasonal-new-year・nabe・nabe-oden・nabe-miso・chicken・chicken-karaage・yakisoba 系・bkyu-korokke・drinks-beer-highball
+
+### 6. 仕組み側（執筆チャットが入れた検査・変更）
+- `npm run check` に追加：frontmatter の YAML 構文検査（10/16 に wagyu-shabu で本番ビルドが止まった）、行頭 `#<部品>` の検査（10/22 に画像差し込みで4本崩れた）
+- DishPrices は `taxIncluded: false` の行を出さない。月次ルーティンの文面にもこの扱いを追記済み（RemoteTrigger 更新 2026-10-17）。**クラウド定期実行は 403 で push できない問題が未解決**（10月分は手元で代行）
+- 変わりやすい情報（記事の更新時に再確認）：霧島・阿蘇・焼岳・乗鞍の噴火警戒レベル、和倉の復旧、黒川・阿蘇・日奈久の地震後の交通、杖立の豪雨、鳴子の陸羽東線、谷川岳ロープウェイ・新穂高の湯などの営業期間
+
+---
+
 ## 0. 全記事共通
 
 - **行き方（運賃・所要時間）が空**：品目ハブ・系譜ページの "Getting there" はほぼ全て「Fares and travel times are not on this page yet」の1行。事業者の運賃ページを出典に調査チャットで一括取得が必要
